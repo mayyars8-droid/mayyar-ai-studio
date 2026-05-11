@@ -1,0 +1,93 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Services from "../components/Services.astro";
+import Testimonials from "../components/Testimonials.astro";
+import LeadMagnet from "../components/LeadMagnet.astro";
+import { SITE, CREDIBILITY } from "../lib/site";
+---
+
+<BaseLayout
+  pathname="/services"
+  title="Services & Pricing"
+  description="Three productized offers — AI Product Pack, Ad Sprint, Social Retainer — with the price on the page. Built with AI, polished by hand, shipped in 3–5 days."
+>
+  <section class="relative overflow-hidden">
+    <div
+      class="absolute inset-0 -z-10 pointer-events-none"
+      style="background:
+        radial-gradient(70% 50% at 20% 25%, var(--color-terracotta-soft) 0%, transparent 55%),
+        radial-gradient(60% 55% at 85% 75%, var(--color-sage-soft) 0%, transparent 50%),
+        var(--color-cream);"
+    ></div>
+
+    <div class="shell pt-16 md:pt-20 pb-16">
+      <a href="/" class="text-sm text-[var(--color-ink-soft)] hover:text-[var(--color-terracotta)] inline-flex items-center gap-1.5 mb-8">
+        <span aria-hidden="true">←</span> Back to home
+      </a>
+
+      <div class="max-w-3xl">
+        <p class="eyebrow" data-reveal>// SERVICES &amp; PRICING</p>
+        <h1
+          class="mt-5 font-display text-5xl md:text-6xl leading-[1.02] text-[var(--color-ink)] font-semibold"
+          data-reveal
+          style="--reveal-delay: 0.05s;"
+        >
+          Pricing on the page. <span class="text-[var(--color-terracotta)]">No quote forms.</span>
+        </h1>
+        <p
+          class="mt-6 text-lg md:text-xl text-[var(--color-ink-soft)] leading-relaxed max-w-2xl"
+          data-reveal
+          style="--reveal-delay: 0.1s;"
+        >
+          Productized for a reason: you know what you're getting, what you're paying, and when it lands. Three offers cover most DTC and SaaS engagements.
+        </p>
+
+        <div
+          class="mt-9 flex flex-wrap gap-3"
+          data-reveal
+          style="--reveal-delay: 0.15s;"
+        >
+          <a
+            href={SITE.calendly}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--primary"
+          >
+            Book a 20-min call
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="#services" class="btn btn--ghost">
+            Jump to offers
+          </a>
+        </div>
+
+        <ul
+          class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-3 max-w-3xl"
+          data-reveal
+          style="--reveal-delay: 0.2s;"
+        >
+          {CREDIBILITY.map((c) => (
+            <li class="rounded-2xl bg-[var(--color-paper)] border border-[var(--color-hairline)] px-4 py-3">
+              <p class="font-display text-xl md:text-2xl font-semibold text-[var(--color-ink)] leading-tight">
+                {c.value}
+              </p>
+              <p class="mt-0.5 text-[11px] tracking-wide uppercase text-[var(--color-ink-muted)]">
+                {c.label}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <Services
+    eyebrow="// THE THREE OFFERS"
+    heading="Pick the offer that matches where you are."
+    intro="Each card has the scope, the price and the delivery window on it. If your engagement doesn't fit one of these, the intro call is the place to find out."
+  />
+
+  <Testimonials variant="warm" />
+
+  <LeadMagnet />
+</BaseLayout>

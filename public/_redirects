@@ -1,0 +1,3 @@
+# Single SPA-style catch — Astro produces static pages so this is just safety.
+# /case-studies/* fall-through to 404 happens automatically via Astro's static output.
+/index.html  /  301

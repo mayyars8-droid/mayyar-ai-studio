@@ -1,0 +1,63 @@
+---
+import { TESTIMONIALS } from "../lib/site";
+
+interface Props {
+  variant?: "light" | "warm";
+}
+const { variant = "warm" } = Astro.props;
+
+const accentDot = {
+  terracotta: "bg-[var(--color-terracotta)]",
+  sage: "bg-[var(--color-sage)]",
+  gold: "bg-[var(--color-gold)]",
+} as const;
+
+const sectionBg = variant === "light" ? "bg-[var(--color-cream)]" : "bg-[var(--color-paper)]";
+---
+
+<section class:list={["section relative", sectionBg]}>
+  <div class="shell">
+    <div class="max-w-2xl">
+      <p class="eyebrow" data-reveal>// 06 · WORDS FROM CLIENTS</p>
+      <h2
+        class="mt-4 font-display text-4xl md:text-5xl leading-[1.05] text-[var(--color-ink)]"
+        data-reveal
+      >
+        What clients say after working with the studio.
+      </h2>
+    </div>
+
+    <ul class="mt-12 grid gap-6 md:grid-cols-3">
+      {TESTIMONIALS.map((t, idx) => {
+        const a = t.accent ?? "terracotta";
+        return (
+          <li
+            class="card p-7 flex flex-col"
+            data-reveal
+            style={`--reveal-delay: ${idx * 0.07}s;`}
+          >
+            <span class:list={["h-2 w-2 rounded-full", accentDot[a]]}></span>
+            <svg
+              aria-hidden="true"
+              class="mt-5 w-9 h-9 opacity-60"
+              viewBox="0 0 36 36"
+              fill="none"
+            >
+              <path
+                d="M5 22 V14 Q5 6 14 6 V11 Q10 11 10 14 V22 H5 Z M19 22 V14 Q19 6 28 6 V11 Q24 11 24 14 V22 H19 Z"
+                fill="var(--color-terracotta)"
+              />
+            </svg>
+            <blockquote class="mt-5 font-display text-xl leading-snug text-[var(--color-ink)]">
+              {t.quote}
+            </blockquote>
+            <figcaption class="mt-6 pt-5 border-t border-[var(--color-hairline)]">
+              <p class="font-semibold text-[var(--color-ink)]">{t.author}</p>
+              <p class="mt-0.5 text-sm text-[var(--color-ink-muted)]">{t.role}</p>
+            </figcaption>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>

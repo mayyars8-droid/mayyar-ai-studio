@@ -1,0 +1,139 @@
+---
+import { SERVICES, SITE } from "../lib/site";
+
+interface Props {
+  eyebrow?: string;
+  heading?: string;
+  intro?: string;
+}
+
+const {
+  eyebrow = "// 02 · SERVICES &amp; PRICING",
+  heading = "Three offers. Price on the page. No quote forms.",
+  intro = "Pick the offer that matches where you are. I'll come back inside 24 hours with a brief and a delivery date.",
+} = Astro.props;
+
+const accentBg = {
+  terracotta: "bg-[var(--color-terracotta-soft)]",
+  sage: "bg-[var(--color-sage-soft)]",
+  gold: "bg-[var(--color-gold-soft)]",
+} as const;
+
+const accentRing = {
+  terracotta: "ring-[var(--color-terracotta)]",
+  sage: "ring-[var(--color-sage)]",
+  gold: "ring-[var(--color-gold)]",
+} as const;
+---
+
+<section id="services" class="section bg-[var(--color-sand)] relative">
+  <div class="shell">
+    <div class="max-w-2xl">
+      <p class="eyebrow" data-reveal set:html={eyebrow}></p>
+      <h2
+        class="mt-4 font-display text-4xl md:text-5xl leading-[1.05] text-[var(--color-ink)]"
+        data-reveal
+      >
+        {heading}
+      </h2>
+      <p
+        class="mt-5 text-lg text-[var(--color-ink-soft)] leading-relaxed"
+        data-reveal
+      >
+        {intro}
+      </p>
+    </div>
+
+    <ul class="mt-14 grid gap-6 lg:grid-cols-3">
+      {SERVICES.map((svc, idx) => (
+        <li
+          class:list={[
+            "card p-7 relative flex flex-col",
+            svc.badge && "ring-2 ring-offset-2 ring-offset-[var(--color-sand)]",
+            svc.badge && accentRing[svc.accent],
+          ]}
+          data-reveal
+          style={`--reveal-delay: ${idx * 0.08}s;`}
+        >
+          {svc.badge && (
+            <span class="absolute -top-3 left-7 pill pill--accent !text-xs">
+              {svc.badge}
+            </span>
+          )}
+
+          <div class:list={["h-1.5 w-12 rounded-full", accentBg[svc.accent]]}></div>
+
+          <div class="mt-5">
+            <p class="eyebrow text-[var(--color-ink-muted)]">{`// ${svc.id.toUpperCase()}`}</p>
+            <h3 class="mt-2 font-display text-2xl font-semibold text-[var(--color-ink)]">
+              {svc.name}
+            </h3>
+            <p class="mt-2 text-[var(--color-ink-soft)] text-[14px]">
+              {svc.forWho}
+            </p>
+          </div>
+
+          <div class="mt-6 flex items-baseline gap-2">
+            <span class="font-display text-5xl font-semibold text-[var(--color-ink)] leading-none">
+              {svc.price}
+            </span>
+            {svc.cadence === "/month" && (
+              <span class="font-display text-2xl text-[var(--color-ink-soft)]">
+                /month
+              </span>
+            )}
+          </div>
+          <p class="mt-1 text-sm text-[var(--color-ink-muted)]">
+            {svc.turnaround}
+          </p>
+
+          <p class="mt-6 text-[15px] text-[var(--color-ink)] leading-relaxed">
+            {svc.pitch}
+          </p>
+
+          <div class="mt-6">
+            <p class="text-[11px] tracking-widest uppercase font-semibold text-[var(--color-ink-muted)]">
+              You get
+            </p>
+            <ul class="mt-3 space-y-2">
+              {svc.deliverables.map((d) => (
+                <li class="flex gap-2.5 text-[14px] text-[var(--color-ink-soft)]">
+                  <span class:list={["mt-2 h-1.5 w-1.5 rounded-full flex-shrink-0", accentBg[svc.accent]]}></span>
+                  <span>{d}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="mt-5 pt-5 border-t border-[var(--color-hairline)]">
+            <p class="text-[11px] tracking-widest uppercase font-semibold text-[var(--color-ink-muted)]">
+              Avoids scope creep
+            </p>
+            <ul class="mt-3 space-y-2">
+              {svc.notIncluded.map((n) => (
+                <li class="flex gap-2.5 text-[13px] text-[var(--color-ink-muted)]">
+                  <span class="mt-[7px] h-px w-2.5 bg-[var(--color-ink-muted)] flex-shrink-0"></span>
+                  <span>{n}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <p class="mt-5 text-[12px] tracking-wide uppercase text-[var(--color-ink-muted)]">
+            Best for: <span class="text-[var(--color-ink-soft)] normal-case">{svc.bestFor}</span>
+          </p>
+
+          <a
+            href={SITE.calendly}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--primary mt-7 w-full justify-center"
+          >
+            Book a 20-min call
+            <span aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

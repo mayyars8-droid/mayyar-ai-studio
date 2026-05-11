@@ -1,0 +1,53 @@
+---
+import { SITE } from "../lib/site";
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-12 border-t border-[var(--color-hairline)] bg-[var(--color-sand)]">
+  <div class="shell py-16 grid gap-12 md:grid-cols-[1.4fr_1fr_1fr] items-start">
+    <div class="space-y-4 max-w-md">
+      <p class="eyebrow">// Studio</p>
+      <h2 class="font-display text-3xl md:text-4xl text-[var(--color-ink)] leading-tight">
+        Let's make your next launch <span class="accent-underline">look expensive</span>, fast.
+      </h2>
+      <p class="text-[var(--color-ink-soft)] leading-relaxed">
+        Book a 20-minute intro call. I'll send you a free AI mock with your product and walk you through which offer fits.
+      </p>
+      <a
+        href={SITE.calendly}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn--primary"
+      >
+        Book a 20-min call
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="space-y-3">
+      <p class="eyebrow">// Studio</p>
+      <ul class="space-y-2 text-[var(--color-ink-soft)] text-sm">
+        <li><a href="/#services" class="hover:text-[var(--color-terracotta)] transition-colors">Services &amp; pricing</a></li>
+        <li><a href="/#case-studies" class="hover:text-[var(--color-terracotta)] transition-colors">Case studies</a></li>
+        <li><a href="/#process" class="hover:text-[var(--color-terracotta)] transition-colors">Process</a></li>
+        <li><a href="/about" class="hover:text-[var(--color-terracotta)] transition-colors">About</a></li>
+      </ul>
+    </div>
+
+    <div class="space-y-3">
+      <p class="eyebrow">// Elsewhere</p>
+      <ul class="space-y-2 text-[var(--color-ink-soft)] text-sm">
+        <li><a href={SITE.social.upwork} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--color-terracotta)] transition-colors">Upwork ↗</a></li>
+        <li><a href={SITE.social.linkedin} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--color-terracotta)] transition-colors">LinkedIn ↗</a></li>
+        <li><a href={SITE.social.whatsapp} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--color-terracotta)] transition-colors">WhatsApp ↗</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-[var(--color-hairline)]">
+    <div class="shell py-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 text-xs text-[var(--color-ink-muted)]">
+      <p>© {year} {SITE.founder} · {SITE.name}. Built with AI, polished by hand.</p>
+      <p>Amman, Jordan · Working with brands worldwide.</p>
+    </div>
+  </div>
+</footer>

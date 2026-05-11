@@ -1,0 +1,75 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SITE } from "../lib/site";
+---
+
+<BaseLayout
+  pathname="/thanks"
+  title="Thanks · we received your request"
+  description="Your free AI mock request was received. I'll reply within 48 hours with a draft and next steps."
+>
+  <section class="relative overflow-hidden">
+    <div
+      class="absolute inset-0 -z-10 pointer-events-none"
+      style="background:
+        radial-gradient(70% 60% at 25% 30%, var(--color-sage-soft) 0%, transparent 55%),
+        radial-gradient(60% 55% at 85% 70%, var(--color-terracotta-soft) 0%, transparent 50%),
+        var(--color-cream);"
+    ></div>
+
+    <div class="shell py-24 md:py-32 text-center max-w-2xl mx-auto">
+      <span class="pill pill--accent inline-flex">
+        <span class="h-1.5 w-1.5 rounded-full bg-[var(--color-paper)]"></span>
+        Got it · Queued
+      </span>
+
+      <h1
+        class="mt-6 font-display text-5xl md:text-6xl leading-[1.02] text-[var(--color-ink)]"
+        data-reveal
+      >
+        Thanks. I'll reply within <span class="accent-underline">48 hours</span> with your mock.
+      </h1>
+
+      <p
+        class="mt-6 text-lg md:text-xl text-[var(--color-ink-soft)] leading-relaxed"
+        data-reveal
+        style="--reveal-delay: 0.05s;"
+      >
+        Your request is in. I read every submission personally — expect a draft AI mock and a short note on which offer fits in your inbox inside two business days.
+      </p>
+
+      <ul class="mt-10 grid gap-4 sm:grid-cols-3 text-left max-w-xl mx-auto" data-reveal style="--reveal-delay: 0.1s;">
+        <li class="card p-5">
+          <span class="eyebrow">// 01</span>
+          <p class="mt-2 font-display text-lg text-[var(--color-ink)]">I review your brief</p>
+          <p class="mt-1 text-sm text-[var(--color-ink-soft)]">Same day, usually within hours.</p>
+        </li>
+        <li class="card p-5">
+          <span class="eyebrow">// 02</span>
+          <p class="mt-2 font-display text-lg text-[var(--color-ink)]">Free mock lands</p>
+          <p class="mt-1 text-sm text-[var(--color-ink-soft)]">One AI-generated visual, free, no obligation.</p>
+        </li>
+        <li class="card p-5">
+          <span class="eyebrow">// 03</span>
+          <p class="mt-2 font-display text-lg text-[var(--color-ink)]">You decide</p>
+          <p class="mt-1 text-sm text-[var(--color-ink-soft)]">Book the call only if you want to keep going.</p>
+        </li>
+      </ul>
+
+      <div class="mt-12 flex flex-wrap justify-center gap-3" data-reveal style="--reveal-delay: 0.15s;">
+        <a
+          href={SITE.calendly}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--primary"
+        >
+          Skip the wait — book a call
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/" class="btn btn--ghost">
+          Back to home
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

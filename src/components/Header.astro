@@ -1,0 +1,43 @@
+---
+import { SITE, NAV } from "../lib/site";
+---
+
+<header class="sticky top-0 z-40 border-b border-[var(--color-hairline)] backdrop-blur-md bg-[color-mix(in_srgb,var(--color-cream)_82%,transparent)]">
+  <div class="shell flex items-center justify-between py-4">
+    <a href="/" class="flex items-center gap-2.5 group" aria-label="Mayyar AI Studio home">
+      <span
+        class="grid h-9 w-9 place-items-center rounded-full text-[var(--color-paper)] font-display text-lg"
+        style="background: var(--color-terracotta);"
+      >M</span>
+      <span class="hidden sm:flex flex-col leading-tight">
+        <span class="font-display text-base font-semibold text-[var(--color-ink)]">
+          {SITE.name}
+        </span>
+        <span class="text-[11px] tracking-wide uppercase text-[var(--color-ink-muted)]">
+          AI Product Visuals &amp; Ads
+        </span>
+      </span>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-7 text-[15px] text-[var(--color-ink-soft)]">
+      {NAV.map((item) => (
+        <a
+          href={item.href}
+          class="hover:text-[var(--color-terracotta)] transition-colors"
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <a
+      href={SITE.calendly}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn btn--primary !py-2.5 !px-4 text-sm"
+    >
+      Book a call
+      <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</header>

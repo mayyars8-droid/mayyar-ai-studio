@@ -1,0 +1,93 @@
+---
+import { SITE, CREDIBILITY } from "../lib/site";
+---
+
+<section class="relative overflow-hidden">
+  <!-- Warm gradient background -->
+  <div
+    class="absolute inset-0 -z-10 pointer-events-none"
+    style="background:
+      radial-gradient(80% 60% at 12% 18%, var(--color-terracotta-soft) 0%, transparent 60%),
+      radial-gradient(70% 70% at 92% 70%, var(--color-sage-soft) 0%, transparent 55%),
+      radial-gradient(60% 50% at 60% 110%, var(--color-gold-soft) 0%, transparent 50%),
+      var(--color-cream);"
+  ></div>
+
+  <!-- Floating illustration squiggles -->
+  <svg
+    aria-hidden="true"
+    class="absolute -top-6 right-[8%] w-24 h-12 opacity-70 hidden md:block"
+    viewBox="0 0 120 40"
+    fill="none"
+  >
+    <path d="M2 20 Q 15 4, 30 20 T 60 20 T 90 20 T 118 20" stroke="var(--color-terracotta)" stroke-width="3" stroke-linecap="round" fill="none" />
+  </svg>
+  <svg
+    aria-hidden="true"
+    class="absolute top-[40%] left-[5%] w-20 h-20 opacity-60 hidden md:block"
+    viewBox="0 0 80 80"
+    fill="none"
+  >
+    <circle cx="40" cy="40" r="20" stroke="var(--color-sage)" stroke-width="2" stroke-dasharray="3 4" fill="none" />
+  </svg>
+
+  <div class="shell pt-16 md:pt-24 pb-20">
+    <div class="max-w-4xl">
+      <p class="eyebrow" data-reveal>// FOR DTC BRANDS &amp; SAAS STARTUPS · 2026</p>
+
+      <h1
+        class="font-display mt-6 text-[clamp(2.6rem,8.5vw,6rem)] leading-[0.97] text-[var(--color-ink)] font-semibold tracking-[-0.015em]"
+        data-reveal
+        style="--reveal-delay: 0.05s;"
+      >
+        Product visuals &amp; short-form video ads,<br />
+        <span class="text-[var(--color-terracotta)]"><span class="accent-underline">built with AI.</span></span> Finished by hand.
+      </h1>
+
+      <p
+        class="mt-7 text-lg md:text-xl text-[var(--color-ink-soft)] leading-relaxed max-w-2xl"
+        data-reveal
+        style="--reveal-delay: 0.1s;"
+      >
+        I'm Mayyar. I run a one-person studio that ships ad-ready product images and short video ads in <strong class="font-semibold text-[var(--color-ink)]">3–5 days</strong>, at a fraction of a studio shoot — without sacrificing the polish.
+      </p>
+
+      <div
+        class="mt-10 flex flex-wrap items-center gap-3"
+        data-reveal
+        style="--reveal-delay: 0.15s;"
+      >
+        <a
+          href={SITE.calendly}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--primary"
+        >
+          Book a 20-min intro call
+          <span aria-hidden="true">→</span>
+        </a>
+        <a href="/#services" class="btn btn--ghost">
+          See services &amp; pricing
+        </a>
+      </div>
+
+      <!-- Credibility row -->
+      <ul
+        class="mt-14 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl"
+        data-reveal
+        style="--reveal-delay: 0.2s;"
+      >
+        {CREDIBILITY.map((c) => (
+          <li class="rounded-2xl bg-[var(--color-paper)] border border-[var(--color-hairline)] px-4 py-3">
+            <p class="font-display text-2xl md:text-3xl font-semibold text-[var(--color-ink)] leading-tight">
+              {c.value}
+            </p>
+            <p class="mt-0.5 text-[12px] tracking-wide uppercase text-[var(--color-ink-muted)]">
+              {c.label}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

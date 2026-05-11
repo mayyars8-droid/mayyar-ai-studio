@@ -1,0 +1,210 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SITE, CREDIBILITY } from "../lib/site";
+
+const milestones = [
+  {
+    year: "2020 — 2024 · JUST",
+    label: "Bachelor of Design and Visual Communication",
+    body: "Top of the batch. Ranked #1. Built the foundation: type, composition, brand systems, motion.",
+  },
+  {
+    year: "2023 — 2024 · Studio",
+    label: "Social media designer & filmmaker",
+    body: "One year in a social media agency. Shot, edited, designed across 10+ active brand accounts.",
+  },
+  {
+    year: "2024 — now · School",
+    label: "Media person",
+    body: "Day job through 2026: photography, video and social content for a school in Amman.",
+  },
+  {
+    year: "2024 — now · Studio",
+    label: "Solo AI creative studio",
+    body: "Top Rated on Upwork · 100% JSS · 15+ clients · $2K+ earned. Productized services as of 2026.",
+  },
+] as const;
+
+const stack = [
+  {
+    label: "AI &amp; generation",
+    items: ["ChatGPT", "Claude", "Kling", "Seedance", "Nano Banana", "GPT-Image", "Stable Diffusion", "Topaz"],
+    accent: "terracotta",
+  },
+  {
+    label: "Design &amp; motion",
+    items: ["Photoshop", "After Effects", "Premiere Pro", "DaVinci Resolve", "CapCut", "Figma"],
+    accent: "sage",
+  },
+  {
+    label: "Audio &amp; web",
+    items: ["ElevenLabs", "Suno", "Remotion", "Astro", "Tailwind", "Cursor"],
+    accent: "gold",
+  },
+] as const;
+
+const accentBg = {
+  terracotta: "bg-[var(--color-terracotta-soft)]",
+  sage: "bg-[var(--color-sage-soft)]",
+  gold: "bg-[var(--color-gold-soft)]",
+} as const;
+---
+
+<BaseLayout
+  pathname="/about"
+  title="About"
+  description="I'm Mayyar — a designer, video editor and AI specialist running a one-person creative studio out of Amman, Jordan."
+>
+  <section class="relative overflow-hidden">
+    <div
+      class="absolute inset-0 -z-10 pointer-events-none"
+      style="background:
+        radial-gradient(70% 60% at 15% 25%, var(--color-gold-soft) 0%, transparent 55%),
+        radial-gradient(60% 60% at 90% 80%, var(--color-terracotta-soft) 0%, transparent 50%),
+        var(--color-cream);"
+    ></div>
+
+    <div class="shell pt-16 md:pt-20 pb-12">
+      <a href="/" class="text-sm text-[var(--color-ink-soft)] hover:text-[var(--color-terracotta)] inline-flex items-center gap-1.5 mb-8">
+        <span aria-hidden="true">←</span> Back to home
+      </a>
+
+      <div class="max-w-3xl">
+        <p class="eyebrow" data-reveal>// ABOUT THE STUDIO</p>
+        <h1
+          class="mt-5 font-display text-5xl md:text-6xl leading-[1.02] text-[var(--color-ink)] font-semibold"
+          data-reveal
+          style="--reveal-delay: 0.05s;"
+        >
+          I'm Mayyar. I make brands look <span class="accent-underline text-[var(--color-terracotta)]">expensive</span> without the studio bill.
+        </h1>
+        <p
+          class="mt-6 text-lg md:text-xl text-[var(--color-ink-soft)] leading-relaxed max-w-2xl"
+          data-reveal
+          style="--reveal-delay: 0.1s;"
+        >
+          Trained in visual communication, ranked #1 in my batch at the Jordan University of Science and Technology. I run this studio solo: AI-powered product visuals, short-form video ads and a monthly social retainer.
+        </p>
+
+        <ul
+          class="mt-10 grid grid-cols-2 md:grid-cols-4 gap-3 max-w-3xl"
+          data-reveal
+          style="--reveal-delay: 0.15s;"
+        >
+          {CREDIBILITY.map((c) => (
+            <li class="rounded-2xl bg-[var(--color-paper)] border border-[var(--color-hairline)] px-4 py-3">
+              <p class="font-display text-xl md:text-2xl font-semibold text-[var(--color-ink)] leading-tight">
+                {c.value}
+              </p>
+              <p class="mt-0.5 text-[11px] tracking-wide uppercase text-[var(--color-ink-muted)]">
+                {c.label}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-[var(--color-paper)]">
+    <div class="shell grid gap-12 md:grid-cols-[1fr_2fr]">
+      <div>
+        <p class="eyebrow" data-reveal>// MILESTONES</p>
+        <h2
+          class="mt-4 font-display text-3xl md:text-4xl leading-tight text-[var(--color-ink)]"
+          data-reveal
+        >
+          A short, honest timeline.
+        </h2>
+      </div>
+
+      <ol class="space-y-7">
+        {milestones.map((m, idx) => (
+          <li
+            class="flex gap-5"
+            data-reveal
+            style={`--reveal-delay: ${idx * 0.07}s;`}
+          >
+            <span class="font-display text-2xl font-semibold text-[var(--color-terracotta)] min-w-[180px]">
+              {m.year}
+            </span>
+            <div class="flex-1 border-l border-[var(--color-hairline)] pl-5">
+              <p class="font-display text-xl text-[var(--color-ink)] leading-snug">
+                {m.label}
+              </p>
+              <p class="mt-2 text-[var(--color-ink-soft)] leading-relaxed text-[15px]">
+                {m.body}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section bg-[var(--color-cream)]">
+    <div class="shell">
+      <div class="max-w-2xl">
+        <p class="eyebrow" data-reveal>// STACK</p>
+        <h2
+          class="mt-4 font-display text-3xl md:text-4xl leading-tight text-[var(--color-ink)]"
+          data-reveal
+        >
+          The tools I actually use every week.
+        </h2>
+        <p
+          class="mt-4 text-lg text-[var(--color-ink-soft)] leading-relaxed"
+          data-reveal
+        >
+          Not a list of every tool I've tried. Just the ones in the active rotation for client work.
+        </p>
+      </div>
+
+      <ul class="mt-10 grid gap-5 md:grid-cols-3">
+        {stack.map((g, idx) => (
+          <li
+            class="card p-7"
+            data-reveal
+            style={`--reveal-delay: ${idx * 0.08}s;`}
+          >
+            <div class:list={["h-1.5 w-12 rounded-full", accentBg[g.accent]]}></div>
+            <h3 class="mt-5 font-display text-xl text-[var(--color-ink)]" set:html={g.label}></h3>
+            <ul class="mt-4 flex flex-wrap gap-2">
+              {g.items.map((tool) => (
+                <li class="pill !text-[12px]">{tool}</li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section bg-[var(--color-paper)]">
+    <div class="shell text-center max-w-2xl mx-auto">
+      <p class="eyebrow" data-reveal>// WORK TOGETHER</p>
+      <h2
+        class="mt-4 font-display text-4xl md:text-5xl leading-tight text-[var(--color-ink)]"
+        data-reveal
+      >
+        Want a free AI mock with your product?
+      </h2>
+      <p
+        class="mt-5 text-lg text-[var(--color-ink-soft)] leading-relaxed"
+        data-reveal
+      >
+        Book a 20-minute call and I'll send a free mock within 48 hours. No call required up front.
+      </p>
+      <a
+        href={SITE.calendly}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn--primary mt-8"
+        data-reveal
+      >
+        Book a 20-min call
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+</BaseLayout>

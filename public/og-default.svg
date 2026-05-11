@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <radialGradient id="g1" cx="18%" cy="28%" r="58%">
+      <stop offset="0%" stop-color="#F3B59F" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#FAF3E7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="86%" cy="74%" r="50%">
+      <stop offset="0%" stop-color="#B9CEC8" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#FAF3E7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g3" cx="60%" cy="100%" r="50%">
+      <stop offset="0%" stop-color="#ECD9B6" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#FAF3E7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#FAF3E7"/>
+  <rect width="1200" height="630" fill="url(#g1)"/>
+  <rect width="1200" height="630" fill="url(#g2)"/>
+  <rect width="1200" height="630" fill="url(#g3)"/>
+
+  <g transform="translate(80, 90)">
+    <circle cx="34" cy="34" r="34" fill="#E07856"/>
+    <text x="34" y="50" text-anchor="middle"
+          font-family="ui-serif, 'Times New Roman', serif"
+          font-weight="700" font-size="44" fill="#FFFAF2">M</text>
+    <text x="92" y="32"
+          font-family="ui-sans-serif, system-ui, -apple-system, sans-serif"
+          font-weight="600" font-size="22" fill="#2A1F1A">Mayyar AI Studio</text>
+    <text x="92" y="58"
+          font-family="ui-sans-serif, system-ui, -apple-system, sans-serif"
+          letter-spacing="2.6" font-size="13" fill="#5A4A3F">AI PRODUCT VISUALS &amp; VIDEO AD CREATOR</text>
+  </g>
+
+  <g transform="translate(80, 220)">
+    <text font-family="ui-serif, 'Times New Roman', serif"
+          font-weight="700" font-size="86" fill="#2A1F1A">
+      <tspan x="0" dy="0">Product visuals</tspan>
+      <tspan x="0" dy="100">&amp; short-form ads,</tspan>
+      <tspan x="0" dy="100" fill="#E07856">built with AI.</tspan>
+    </text>
+  </g>
+
+  <g transform="translate(80, 555)">
+    <rect x="0" y="-26" width="190" height="40" rx="20" fill="#2A1F1A"/>
+    <text x="95" y="0" text-anchor="middle"
+          font-family="ui-sans-serif, system-ui, sans-serif"
+          font-weight="600" font-size="14" fill="#FFFAF2">Top Rated · 100% JSS</text>
+
+    <rect x="206" y="-26" width="160" height="40" rx="20" fill="#FFFAF2" stroke="#EAD8B5" stroke-width="1.5"/>
+    <text x="286" y="0" text-anchor="middle"
+          font-family="ui-sans-serif, system-ui, sans-serif"
+          font-weight="500" font-size="14" fill="#5A4A3F">3–5 day delivery</text>
+
+    <rect x="382" y="-26" width="200" height="40" rx="20" fill="#FFFAF2" stroke="#EAD8B5" stroke-width="1.5"/>
+    <text x="482" y="0" text-anchor="middle"
+          font-family="ui-sans-serif, system-ui, sans-serif"
+          font-weight="500" font-size="14" fill="#5A4A3F">Productized pricing</text>
+  </g>
+</svg>

@@ -1,0 +1,89 @@
+---
+const pillars = [
+  {
+    eyebrow: "01 · Speed",
+    title: "Studio quality in days, not weeks.",
+    body: "AI generation does the heavy lift — model day, location day, retouching pass. I keep the human creative work where it matters: composition, art direction, finishing.",
+    accent: "terracotta",
+    icon: "lightning",
+  },
+  {
+    eyebrow: "02 · Price",
+    title: "Productized, transparent, no quote forms.",
+    body: "Three fixed-scope offers with the price on the page. You know what you're getting and what you're paying before the intro call.",
+    accent: "sage",
+    icon: "tag",
+  },
+  {
+    eyebrow: "03 · Polish",
+    title: "Built with AI, finished by hand.",
+    body: "Every visual passes a hand-polish step: label sharpness, color grade, motion timing. AI gets you 80% there in an hour. The last 20% is what makes it look like a $3K shoot.",
+    accent: "gold",
+    icon: "polish",
+  },
+] as const;
+---
+
+<section class="section bg-[var(--color-cream)]">
+  <div class="shell">
+    <div class="max-w-2xl">
+      <p class="eyebrow" data-reveal>// 01 · WHY THIS STUDIO</p>
+      <h2
+        class="mt-4 font-display text-4xl md:text-5xl leading-[1.05] text-[var(--color-ink)]"
+        data-reveal
+      >
+        Three reasons brands keep coming back.
+      </h2>
+      <p
+        class="mt-5 text-lg text-[var(--color-ink-soft)] max-w-xl leading-relaxed"
+        data-reveal
+      >
+        The studio runs on a single principle: <strong class="text-[var(--color-ink)] font-semibold">AI speed + studio polish</strong>. Everything else flows from that.
+      </p>
+    </div>
+
+    <ul class="mt-12 grid gap-6 md:grid-cols-3">
+      {pillars.map((p, idx) => (
+        <li
+          class="card card--lift p-7"
+          data-reveal
+          style={`--reveal-delay: ${idx * 0.08}s;`}
+        >
+          <div
+            class:list={[
+              "h-12 w-12 rounded-2xl grid place-items-center mb-5",
+              p.accent === "terracotta" && "bg-[var(--color-terracotta-soft)]",
+              p.accent === "sage" && "bg-[var(--color-sage-soft)]",
+              p.accent === "gold" && "bg-[var(--color-gold-soft)]",
+            ]}
+          >
+            {p.icon === "lightning" && (
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M13 2 L4 14 H11 L10 22 L20 9 H13 Z" fill="var(--color-ink)" />
+              </svg>
+            )}
+            {p.icon === "tag" && (
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M3 12.5 L11.5 4 H20 V12.5 L12 21 Z" stroke="var(--color-ink)" stroke-width="2" fill="none" stroke-linejoin="round" />
+                <circle cx="15.5" cy="8.5" r="1.5" fill="var(--color-ink)" />
+              </svg>
+            )}
+            {p.icon === "polish" && (
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M3 18 L8 13 L11 16 L18 9 L21 12" stroke="var(--color-ink)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="20" cy="5" r="2" fill="var(--color-ink)" />
+              </svg>
+            )}
+          </div>
+          <p class="eyebrow">{`// ${p.eyebrow}`}</p>
+          <h3 class="mt-3 font-display text-2xl text-[var(--color-ink)] leading-snug">
+            {p.title}
+          </h3>
+          <p class="mt-4 text-[var(--color-ink-soft)] leading-relaxed text-[15px]">
+            {p.body}
+          </p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
